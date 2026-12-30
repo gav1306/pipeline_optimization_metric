@@ -1,6 +1,6 @@
 """FROZEN baseline LLM client preserved for A/B comparison against the optimized version.
 
-This file intentionally preserves the original bugs from the take-home starter:
+This file intentionally preserves the original bugs from the first version:
 - max_tokens=240 (starves the reasoning model -> content=None)
 - _chat raises RuntimeError on content=None instead of degrading
 - Token counting unimplemented (_stats never incremented)
@@ -43,7 +43,7 @@ class BaselineOpenRouterLLMClient:
         )
 
         # TODO: Implement token counting here
-        # Required for efficiency evaluation - see README.md for details.
+        # Required for efficiency evaluation.
 
         choices = getattr(res, "choices", None) or []
         if not choices:

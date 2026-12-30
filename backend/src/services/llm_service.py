@@ -4,8 +4,7 @@ Differences from the frozen baseline (services/baseline/llm_baseline_service.py)
 - Uses max_completion_tokens (the SDK's deprecated max_tokens cap of 240
   starves reasoning models like gpt-5-nano and forces content=None on every
   call).
-- Records token usage from res.usage on every call (assignment hard
-  requirement).
+- Records token usage from res.usage on every call.
 - Raises a domain-specific EmptyContentError on missing content so callers
   can degrade gracefully instead of crashing the pipeline.
 - Per-call timeout via timeout_ms.

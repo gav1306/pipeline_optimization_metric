@@ -31,7 +31,7 @@
 
 ### Frozen baseline preserved
 
-- The original starter code is kept in a `baseline` folder with only the class names changed. Bugs are kept on purpose for honest comparison.
+- The original code is kept in a `baseline` folder with only the class names changed. Bugs are kept on purpose for honest comparison.
 
 ### Streaming layer
 
@@ -72,7 +72,7 @@ Each change maps to an item in `docs/ISSUES.md`:
 - **H7** read only database mode is enabled in the executor.
 - **H8** uniform refusal is used across all unanswerable, invalid, or failed paths.
 - **H9** unit tests are the 39 new tests.
-- **H10** deliverables are this file, the checklist, the issues audit, and the setup guide.
+- **H10** documentation is this file, the checklist, the issues audit, and the setup guide.
 
 ---
 
@@ -131,7 +131,7 @@ The reliability win is the main gain; token savings are a small bonus.
 
 ---
 
-## Next steps if I had another day
+## Next steps
 
 1. Prompt caching for the system prompt and schema. Easy 20% token saving.
 2. Two model setup: a fast model for SQL, the reasoning model only for the final answer. Likely halves response time.

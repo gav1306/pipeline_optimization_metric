@@ -47,7 +47,7 @@ flowchart TD
     IMP --> I1 --> I2 --> I3 --> I4 --> I5 --> I6 --> I7 --> I8 --> I9 --> I10 --> I11 --> I12
 ```
 
-> File paths in this document refer to the **starter layout** (`src/llm_client.py`, `src/pipeline.py`, `scripts/benchmark.py`) at the time of the audit. After the fix-and-refactor cycle, the same code lives under `backend/src/services/`, `backend/src/validators/`, and `backend/scripts/`. See `docs/SOLUTION_NOTES.md` for the mapping.
+> File paths in this document refer to the **original layout** (`src/llm_client.py`, `src/pipeline.py`, `scripts/benchmark.py`) at the time of the audit. After the fix-and-refactor cycle, the same code lives under `backend/src/services/`, `backend/src/validators/`, and `backend/scripts/`. See `docs/SOLUTION_NOTES.md` for the mapping.
 
 ---
 
@@ -58,7 +58,7 @@ flowchart TD
 | C1 `[NEW]` | `max_tokens=240` with `gpt-5-nano` reasoning model. 192 reasoning tokens eat the whole budget, `finish_reason="length"`, `content=None`. | `src/llm_client.py:82` (SQL gen), `:132` (answer gen) | **Every LLM call fails.** Pipeline returns `sql=None` on every request. |
 | C2 `[NEW]` | `_chat` raises on `content=None` instead of degrading or retrying. | `src/llm_client.py:42-45` | Recoverable length-cutoffs become hard errors; no visibility into finish reason. |
 | C3 | `SQLValidator.validate()` is a no-op TODO; always returns `is_valid=True`. | `src/pipeline.py:36-44` | `test_invalid_sql_is_rejected` fails (expects `status="invalid_sql"` plus non-null `sql_validation.error` on "delete all rows"). No DML or DDL blocking. |
-| C4 | Token counting not implemented (Hard Requirement #5). | `src/llm_client.py:36` | `total_llm_stats` is always zero; efficiency evaluation broken. |
+| C4 | Token counting not implemented. | `src/llm_client.py:36` | `total_llm_stats` is always zero; efficiency evaluation broken. |
 | C5 | `benchmark.py:54` uses `result["status"]` on a dataclass. | `scripts/benchmark.py:54` | Benchmark crashes on the first iteration once auth works. |
 | C6 | Status determination misclassifies schema-mismatch and executor errors. | `src/pipeline.py:110-119` | "zodiac sign" prompt returns status `"error"`, but `test_unanswerable_prompt_is_handled` requires `{"unanswerable","invalid_sql"}` plus "cannot answer" in the answer. Test fails. |
 | C7 | SQL generation runs with empty context `{}`: no table name, no columns, no types in the prompt. | `src/pipeline.py:95`, `src/llm_client.py:66-71` | Even if the model emits text, it is guessing the schema. The correctness ceiling is very low. |
@@ -73,12 +73,12 @@ flowchart TD
 | H2 | **Real SQL validator**. Parse SQL; allow only `SELECT` and `WITH`; verify referenced tables and columns against the schema; reject multi-statement, DML, DDL, `PRAGMA`, `ATTACH`; enforce `LIMIT`. | Fixes C3 and C6. |
 | H3 | **Result validation**. Sanity-check row count, types, and null ratios; distinguish "empty result" (legitimate) from "query error" (failure). | |
 | H4 | **Answer quality guard**. Ensure the LLM answer only cites values present in the rows (no hallucinated numbers). Optional: LLM-as-judge on a sample. | |
-| H5 | **Observability**. Structured JSON logs per stage, per-stage timings and tokens as metrics, request-ID propagation, trace spans. None exist today. | Directly required by task #4 in the assignment README. |
+| H5 | **Observability**. Structured JSON logs per stage, per-stage timings and tokens as metrics, request-ID propagation, trace spans. None exist today. | Needed to debug and tune the pipeline. |
 | H6 | **Retry and timeouts**. Explicit HTTP timeout on LLM calls; bounded retry with backoff on 5xx and timeout; SQL execution timeout. | |
 | H7 | **Read-only DB access**. Open sqlite with `mode=ro` via URI plus `PRAGMA query_only=1`; defense in depth against C3. | |
 | H8 | **Uniform failure path**. Every unanswerable or invalid-SQL path returns an answer containing "cannot answer" so the contract is consistent. | Ties into the C6 fix. |
 | H9 | **Unit tests**. None today. Need tests for the validator, the schema-card builder, `_extract_sql`, the status logic, and the token counter. | |
-| H10 | **Deliverables missing**. `CHECKLIST.md` is the empty template; `SOLUTION_NOTES.md` does not exist. | Required by the assignment README. |
+| H10 | **Documentation missing**. `CHECKLIST.md` is the empty template; `SOLUTION_NOTES.md` does not exist. | Needed to record decisions and results. |
 
 ---
 
@@ -103,7 +103,7 @@ flowchart TD
 
 ## Dependency / fix order
 
-The execution order favors correctness first, then performance, then deliverables:
+The execution order favors correctness first, then performance, then documentation:
 
 1. **C1, C4, C2**: patch `_chat` so token counting reads `res.usage`, accept `finish_reason="length"` gracefully, and allow a `reasoning` parameter to pass through.
 2. **C5**: one-line fix to `benchmark.py` (`result["status"]` to `result.status`).

@@ -1,7 +1,7 @@
 [project]
-name = "assignment-backend"
+name = "analytics-pipeline-backend"
 version = "0.1.0"
-description = "Optimized LLM-driven analytics pipeline (FastAPI + SSE) for the assignment."
+description = "Optimized LLM-driven analytics pipeline (FastAPI + SSE)."
 requires-python = ">=3.13"
 dependencies = [
     "openrouter",

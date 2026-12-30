@@ -8,7 +8,7 @@
 
 **What were the main challenges you identified?**
 
-1. The starter code had a token limit too low, so the model used all of it for hidden thinking and returned nothing.
+1. The baseline code had a token limit too low, so the model used all of it for hidden thinking and returned nothing.
 2. The SQL validator did not check anything, and the schema info was empty.
 3. Token counting was missing.
 4. The benchmark script crashed on the first run because of a small type mistake.
@@ -16,7 +16,7 @@
 
 **What was your approach?**
 
-- Saved the original starter code into a `baseline` folder so I could compare it later without losing it.
+- Saved the original code into a `baseline` folder so I could compare it later without losing it.
 - Fixed bugs in order: easy ones first, then the LLM client, then built the missing schema reader and SQL validator, then plugged them into the pipeline.
 - Lowered the model's hidden thinking budget so real answers fit in the limit.
 - Added a special signal (`cannot_answer`) so the model can clearly say when a question is out of scope instead of guessing.
@@ -140,7 +140,7 @@ The pipeline takes free text questions from users, sends them through the LLM, a
 
 - A regex check for "ignore previous instructions". Easy to bypass and adds no real value.
 - A separate LLM call to detect prompt injection. Wastes tokens for a problem the validator already solves.
-- Authentication, per user rate limits, and Redis quotas. Useful for a real product, not for a local assignment.
+- Authentication, per user rate limits, and Redis quotas. Useful for a real product, not for a local project.
 - A separate LLM judge to check if the answer matches the data. Listed as a future improvement.
 
 ---

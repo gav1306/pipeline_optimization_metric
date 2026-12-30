@@ -54,8 +54,8 @@ pnpm --version
 ## 2. Clone the repository
 
 ```bash
-git clone <repo-url> assignment_v0.2
-cd assignment_v0.2
+git clone https://github.com/gav1306/pipeline_optimization_metric.git
+cd pipeline_optimization_metric
 ```
 
 The repo has three top-level directories of interest:
@@ -181,7 +181,7 @@ Run history persists to `backend/data/runs.sqlite`, which is auto-created and gi
 ### 4.6 Optional: benchmark scripts
 
 ```bash
-# Assignment-provided benchmark (avg / p50 / p95)
+# Benchmark (avg / p50 / p95)
 uv run python scripts/benchmark.py --runs 3
 
 # Side-by-side baseline vs optimized

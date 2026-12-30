@@ -23,7 +23,7 @@ const PIPELINE_LABELS: Record<PipelineKind, string> = {
 };
 
 const PIPELINE_SUBS: Record<PipelineKind, string> = {
-  baseline: "frozen starter (bugs intact)",
+  baseline: "frozen original (bugs intact)",
   optimized: "optimized · streaming",
 };
 

@@ -5,7 +5,7 @@ EventSources and watch the runs race side-by-side.
 
 The optimized pipeline streams stage events as they happen via the pipeline's
 event_sink hook. The frozen baseline does NOT emit events (the codebase
-preserves the original starter shape for honest A/B comparison), so the
+preserves the original baseline shape for honest A/B comparison), so the
 baseline route synthesizes stage events from the final PipelineOutput timings
 once the run completes. This visually shows the user that the baseline is a
 black box compared to the observable optimized pipeline.

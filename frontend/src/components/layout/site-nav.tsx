@@ -24,13 +24,10 @@ export function SiteNav() {
             href="/"
             className="flex items-center gap-2 text-sm tracking-tight"
           >
-            <span className="font-medium text-foreground">genai-labs</span>
-            <span className="text-[var(--ink-dim)]">/</span>
-            <span className="text-[var(--ink-muted)]">analytics-pipeline</span>
+            <span className="font-medium text-foreground">
+              analytics-pipeline
+            </span>
           </Link>
-          <span className="ml-2 hidden sm:inline-flex items-center rounded-full border border-border px-2 py-0.5 text-[10px] uppercase tracking-[0.06em] font-mono text-[var(--ink-dim)]">
-            submission
-          </span>
         </div>
 
         <div className="flex items-center gap-1 text-sm">

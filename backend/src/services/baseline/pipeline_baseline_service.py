@@ -1,6 +1,6 @@
 """FROZEN baseline pipeline preserved for A/B comparison against the optimized version.
 
-This file intentionally preserves the original bugs from the take-home starter:
+This file intentionally preserves the original bugs from the first version:
 - SQLValidator.validate() is a no-op (always returns is_valid=True)
 - No schema context passed to SQL generation
 - Status classification doesn't distinguish unanswerable from execution errors
