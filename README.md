@@ -2,7 +2,7 @@
 
 A natural-language-to-SQL analytics pipeline: ask a question in plain English, get an answer computed from a SQLite dataset. A Next.js dashboard streams the original and the optimized pipeline side by side.
 
-**Live:** [assignment-v0-2.vercel.app](https://assignment-v0-2.vercel.app)
+**Live:** [pipeline-metric.vercel.app](https://pipeline-metric.vercel.app)
 
 It takes an existing baseline that failed every benchmark prompt and makes it reliable. The baseline is kept, bugs intact, in `backend/src/services/baseline` so the two can be compared fairly.
 
